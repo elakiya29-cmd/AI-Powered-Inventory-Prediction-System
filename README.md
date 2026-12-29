@@ -1,0 +1,96 @@
+# StockPilot AI – AI-Based Smart Inventory Prediction System
+
+Stage 1 project foundation for **StockPilot AI**, a final-year B.Sc Computer Science project.
+
+## Technology Stack
+
+**Frontend**
+- React.js with Vite (JavaScript)
+- Tailwind CSS
+- Axios
+- React Router DOM
+- Lucide React
+- Recharts
+
+**Backend**
+- Python + FastAPI
+- Uvicorn
+- Pydantic
+- PyMongo
+
+**Database**
+- MongoDB & MongoDB Compass (`smart_inventory_db`)
+
+**AI**
+- Google Gemini API via Official Google Gen AI Python SDK (`google-genai`)
+
+## Folder Structure
+
+```text
+StockPilot-AI/
+├── frontend/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── context/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── public/
+│   ├── package.json
+│   └── index.html
+├── backend/
+│   ├── app/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── database/
+│   │   ├── schemas/
+│   │   ├── utils/
+│   │   ├── config/
+│   │   └── main.py
+│   ├── requirements.txt
+│   └── .env.example
+├── README.md
+└── .gitignore
+```
+
+## Installation & Running
+
+### 1. Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs at `http://localhost:5173`.
+
+### 2. Backend Setup
+
+```bash
+cd backend
+python -m venv venv
+# Windows PowerShell:
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+The backend runs at `http://127.0.0.1:8000` with Swagger docs at `http://127.0.0.1:8000/docs`.
+
+### 3. MongoDB Configuration
+
+1. Copy `backend/.env.example` to `backend/.env`.
+2. Set `MONGODB_URI` (e.g., `mongodb://localhost:27017`) and `DATABASE_NAME=smart_inventory_db`.
+3. Use MongoDB Compass to inspect `smart_inventory_db`.
+
+### 4. Gemini API Configuration
+
+1. Obtain an API key from Google AI Studio.
+2. Add `GEMINI_API_KEY=your_key` to `backend/.env`.
+3. Never expose `GEMINI_API_KEY` in frontend code.
