@@ -1,0 +1,7 @@
+export { default as ArchiveProductModal } from './ArchiveProductModal'
+export { default as ProductDetails } from './ProductDetails'
+export { default as ProductFilters } from './ProductFilters'
+export { default as ProductForm } from './ProductForm'
+export { default as ProductPagination } from './ProductPagination'
+export { default as ProductStats } from './ProductStats'
+export { default as ProductTable, formatINR } from './ProductTable'

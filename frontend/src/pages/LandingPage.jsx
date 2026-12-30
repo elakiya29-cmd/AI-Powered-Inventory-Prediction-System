@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   AISection,
   AboutSection,
@@ -10,41 +10,33 @@ import {
   HowItWorks,
   Navbar,
 } from '../components/landing'
-import { Button, Modal } from '../components/ui'
 
 export default function LandingPage() {
-  const [authNotice, setAuthNotice] = useState(null)
+  const navigate = useNavigate()
+
+  const handleAuthNavigation = (label) => {
+    if (label === 'Login') {
+      navigate('/login')
+    } else {
+      navigate('/register')
+    }
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-ink">
-      <Navbar onAuthAction={(label) => setAuthNotice(label)} />
+      <Navbar onAuthAction={handleAuthNavigation} />
 
       <main className="flex-1">
-        <HeroSection onGetStarted={(label) => setAuthNotice(label)} />
+        <HeroSection onGetStarted={handleAuthNavigation} />
         <FeaturesSection />
         <HowItWorks />
         <BenefitsSection />
         <AISection />
         <AboutSection />
-        <CTASection onGetStarted={(label) => setAuthNotice(label)} />
+        <CTASection onGetStarted={handleAuthNavigation} />
       </main>
 
       <Footer />
-
-      <Modal
-        open={Boolean(authNotice)}
-        onClose={() => setAuthNotice(null)}
-        title={`${authNotice || 'Authentication'} — Coming in Stage 4`}
-        description="Authentication and user accounts are scheduled for Stage 4."
-        footer={
-          <Button onClick={() => setAuthNotice(null)}>Got it</Button>
-        }
-      >
-        <p className="text-sm text-muted">
-          You are currently viewing the Stage 3 landing page for StockPilot AI. Login and
-          registration will be enabled in Stage 4.
-        </p>
-      </Modal>
     </div>
   )
 }

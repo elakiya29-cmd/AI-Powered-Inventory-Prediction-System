@@ -6,6 +6,9 @@ A final-year B.Sc Computer Science project.
 - **Stage 1:** Project planning and setup (React + Vite, FastAPI, MongoDB Atlas, Google Gemini SDK)
 - **Stage 2:** UI design system (`frontend/src/components/ui/`, `frontend/src/layouts/`, `DESIGN_SYSTEM.md`)
 - **Stage 3:** SaaS landing page (`frontend/src/pages/LandingPage.jsx`, `frontend/src/components/landing/`) at `/`
+- **Stage 4:** Authentication (Argon2 + JWT in `HttpOnly` cookies, `/login`, `/register`, protected `/dashboard`)
+- **Stage 5:** Main dashboard (`frontend/src/layouts/DashboardLayout.jsx`, `frontend/src/pages/Dashboard.jsx`, `frontend/src/components/dashboard/`, `frontend/src/data/dashboardMockData.js`)
+- **Stage 6:** Product management (`products` collection with `(user_id, sku)` unique index, `/api/products/*` CRUD + archive/restore, `/products` page, collapsible sidebar with `localStorage` persistence, and real product counts on `/dashboard`)
 
 ## Technology Stack
 

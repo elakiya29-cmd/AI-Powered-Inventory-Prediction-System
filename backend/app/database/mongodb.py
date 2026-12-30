@@ -1,5 +1,6 @@
 import logging
-from pymongo import MongoClient
+from pymongo import ASCENDING, MongoClient
+from pymongo.collection import Collection
 from pymongo.database import Database
 from pymongo.errors import ConnectionFailure, PyMongoError
 
@@ -23,6 +24,10 @@ def connect_to_mongo() -> Database | None:
         _client = MongoClient(settings.MONGODB_URI, serverSelectionTimeoutMS=5000)
         _client.admin.command("ping")
         _database = _client[settings.DATABASE_NAME]
+        _database["users"].create_index([("email", ASCENDING)], unique=True)
+        _database["products"].create_index(
+            [("user_id", ASCENDING), ("sku", ASCENDING)], unique=True
+        )
         logger.info("Connected to MongoDB database: %s", settings.DATABASE_NAME)
         return _database
     except (ConnectionFailure, PyMongoError) as exc:
@@ -45,3 +50,17 @@ def close_mongo_connection() -> None:
 def get_database() -> Database | None:
     """Return the active MongoDB database instance, or None if not connected."""
     return _database
+
+
+def get_users_collection() -> Collection | None:
+    """Return the users collection if the database is connected."""
+    if _database is None:
+        return None
+    return _database["users"]
+
+
+def get_products_collection() -> Collection | None:
+    """Return the products collection if the database is connected."""
+    if _database is None:
+        return None
+    return _database["products"]

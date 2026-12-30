@@ -56,4 +56,8 @@
     min-height: 100vh;
     overflow-x: hidden;
   }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
 }

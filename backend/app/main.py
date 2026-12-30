@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config.settings import settings
 from app.database.mongodb import close_mongo_connection, connect_to_mongo, get_database
+from app.routes.auth import router as auth_router
+from app.routes.products import router as products_router
 
 
 @asynccontextmanager
@@ -29,6 +31,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth_router)
+app.include_router(products_router)
 
 
 @app.get("/", tags=["Root"])
