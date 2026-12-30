@@ -27,6 +27,8 @@ export default function QuickActions({ onComingSoon }) {
               onClick={() => {
                 if (action.id === 'add-product') {
                   navigate('/products?action=add')
+                } else if (action.id === 'update-stock') {
+                  navigate('/inventory?action=stock-in')
                 } else {
                   onComingSoon?.(action.label, action.stage)
                 }

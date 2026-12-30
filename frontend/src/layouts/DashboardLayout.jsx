@@ -57,7 +57,11 @@ export default function DashboardLayout({ children }) {
     navigate('/login', { replace: true })
   }
 
-  const pageTitle = location.pathname.startsWith('/products') ? 'Products' : 'Dashboard'
+  const pageTitle = location.pathname.startsWith('/products')
+    ? 'Products'
+    : location.pathname.startsWith('/inventory')
+      ? 'Inventory'
+      : 'Dashboard'
 
   return (
     <div className="min-h-screen flex bg-background text-ink">

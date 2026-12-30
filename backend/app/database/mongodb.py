@@ -1,5 +1,5 @@
 import logging
-from pymongo import ASCENDING, MongoClient
+from pymongo import ASCENDING, DESCENDING, MongoClient
 from pymongo.collection import Collection
 from pymongo.database import Database
 from pymongo.errors import ConnectionFailure, PyMongoError
@@ -27,6 +27,18 @@ def connect_to_mongo() -> Database | None:
         _database["users"].create_index([("email", ASCENDING)], unique=True)
         _database["products"].create_index(
             [("user_id", ASCENDING), ("sku", ASCENDING)], unique=True
+        )
+        _database["stock_movements"].create_index(
+            [("user_id", ASCENDING), ("product_id", ASCENDING)]
+        )
+        _database["stock_movements"].create_index(
+            [("user_id", ASCENDING), ("created_at", DESCENDING)]
+        )
+        _database["stock_movements"].create_index(
+            [("user_id", ASCENDING), ("movement_type", ASCENDING)]
+        )
+        _database["stock_movements"].create_index(
+            [("user_id", ASCENDING), ("idempotency_key", ASCENDING)], unique=True
         )
         logger.info("Connected to MongoDB database: %s", settings.DATABASE_NAME)
         return _database
@@ -59,8 +71,20 @@ def get_users_collection() -> Collection | None:
     return _database["users"]
 
 
+def get_mongo_client() -> MongoClient | None:
+    """Return the active MongoClient instance for transactions."""
+    return _client
+
+
 def get_products_collection() -> Collection | None:
     """Return the products collection if the database is connected."""
     if _database is None:
         return None
     return _database["products"]
+
+
+def get_stock_movements_collection() -> Collection | None:
+    """Return the stock_movements collection if the database is connected."""
+    if _database is None:
+        return None
+    return _database["stock_movements"]

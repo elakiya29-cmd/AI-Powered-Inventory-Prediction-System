@@ -6,6 +6,7 @@ from app.config.settings import settings
 from app.database.mongodb import close_mongo_connection, connect_to_mongo, get_database
 from app.routes.auth import router as auth_router
 from app.routes.products import router as products_router
+from app.routes.inventory import router as inventory_router
 
 
 @asynccontextmanager
@@ -34,6 +35,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(products_router)
+app.include_router(inventory_router)
 
 
 @app.get("/", tags=["Root"])

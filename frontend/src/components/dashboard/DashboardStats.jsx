@@ -7,33 +7,46 @@ import {
   Wallet,
 } from 'lucide-react'
 import { StatCard } from '../ui'
-import { SAMPLE_STATS } from '../../data/dashboardMockData'
+import { formatINR } from '../products'
 
-const ICON_MAP = {
-  package: Package,
-  boxes: Boxes,
-  alert: AlertTriangle,
-  ban: Ban,
-  indianRupee: IndianRupee,
-  wallet: Wallet,
-}
+export default function DashboardStats({ summary }) {
+  const unitText =
+    summary?.unit_breakdown?.length > 0
+      ? summary.unit_breakdown.map((u) => `${u.total_units} ${u.unit}`).join(' · ')
+      : '0 units'
 
-export default function DashboardStats({ totalProducts }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {SAMPLE_STATS.map((stat) => {
-        const isTotalProducts = stat.id === 'total-products'
-        return (
-          <StatCard
-            key={stat.id}
-            label={isTotalProducts ? 'Total Products' : stat.label}
-            value={isTotalProducts ? String(totalProducts ?? 0) : stat.value}
-            trend={isTotalProducts ? undefined : stat.trend}
-            trendDirection={stat.trendDirection}
-            icon={ICON_MAP[stat.iconKey]}
-          />
-        )
-      })}
+      <StatCard
+        label="Total Products"
+        value={String(summary?.total_active_products ?? 0)}
+        icon={Package}
+      />
+      <StatCard
+        label="Available Stock (by Unit)"
+        value={unitText}
+        icon={Boxes}
+      />
+      <StatCard
+        label="Low Stock Items"
+        value={String(summary?.low_stock_count ?? 0)}
+        icon={AlertTriangle}
+      />
+      <StatCard
+        label="Out of Stock Items"
+        value={String(summary?.out_of_stock_count ?? 0)}
+        icon={Ban}
+      />
+      <StatCard
+        label="Total Sales (Stage 8 Preview)"
+        value="Unavailable"
+        icon={IndianRupee}
+      />
+      <StatCard
+        label="Inventory Cost Value"
+        value={formatINR(summary?.total_inventory_value ?? 0)}
+        icon={Wallet}
+      />
     </div>
   )
 }

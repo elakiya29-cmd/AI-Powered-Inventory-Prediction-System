@@ -11,6 +11,7 @@ import {
   ProductPagination,
   ProductStats,
   ProductTable,
+  RestoreProductModal,
 } from '../components/products'
 import { useProducts } from '../hooks/useProducts'
 import * as productService from '../services/productService'
@@ -42,6 +43,7 @@ export default function Products() {
   const [editingProduct, setEditingProduct] = useState(null)
   const [viewingProduct, setViewingProduct] = useState(null)
   const [archivingProduct, setArchivingProduct] = useState(null)
+  const [restoringProduct, setRestoringProduct] = useState(null)
   const [notice, setNotice] = useState(null)
 
   useEffect(() => {
@@ -135,7 +137,7 @@ export default function Products() {
           setFormOpen(true)
         }}
         onArchive={(prod) => setArchivingProduct(prod)}
-        onRestore={handleRestore}
+        onRestore={(prod) => setRestoringProduct(prod)}
         onAddClick={() => {
           setEditingProduct(null)
           setFormOpen(true)
@@ -166,6 +168,12 @@ export default function Products() {
         product={archivingProduct}
         onClose={() => setArchivingProduct(null)}
         onConfirm={handleArchive}
+      />
+
+      <RestoreProductModal
+        product={restoringProduct}
+        onClose={() => setRestoringProduct(null)}
+        onConfirm={handleRestore}
       />
     </DashboardLayout>
   )

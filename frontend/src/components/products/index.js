@@ -1,4 +1,5 @@
 export { default as ArchiveProductModal } from './ArchiveProductModal'
+export { default as RestoreProductModal } from './RestoreProductModal'
 export { default as ProductDetails } from './ProductDetails'
 export { default as ProductFilters } from './ProductFilters'
 export { default as ProductForm } from './ProductForm'

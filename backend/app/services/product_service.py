@@ -209,6 +209,15 @@ def set_product_active_state(
     except InvalidId:
         return None
 
+    if not is_active:
+        existing = products_col.find_one({"_id": prod_oid, "user_id": ObjectId(user_id)})
+        if not existing:
+            return None
+        if int(existing.get("current_stock", 0)) > 0:
+            raise ValueError(
+                "Cannot archive a product with remaining stock. Record a stock-out or adjustment to 0 first."
+            )
+
     doc = products_col.find_one_and_update(
         {"_id": prod_oid, "user_id": ObjectId(user_id)},
         {"$set": {"is_active": is_active, "updated_at": datetime.now(timezone.utc)}},

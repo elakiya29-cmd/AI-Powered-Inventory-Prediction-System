@@ -1,4 +1,5 @@
-import { Alert, Badge, Button, Dropdown, EmptyState, Skeleton, Table } from '../ui'
+import { Eye, Pencil, Archive, ArchiveRestore } from 'lucide-react'
+import { Alert, Badge, Button, EmptyState, Skeleton, Table, Tooltip } from '../ui'
 
 export function formatINR(value) {
   return new Intl.NumberFormat('en-IN', {
@@ -100,16 +101,57 @@ export default function ProductTable({
     {
       key: 'actions',
       header: 'Actions',
-      render: (row) => {
-        const items = [
-          { label: 'View Details', onClick: () => onView?.(row) },
-          { label: 'Edit', onClick: () => onEdit?.(row) },
-          row.is_active
-            ? { label: 'Archive', onClick: () => onArchive?.(row) }
-            : { label: 'Restore', onClick: () => onRestore?.(row) },
-        ]
-        return <Dropdown triggerLabel="Actions" items={items} />
-      },
+      render: (row) => (
+        <div className="inline-flex items-center gap-1">
+          <Tooltip content="View Details">
+            <button
+              type="button"
+              onClick={() => onView?.(row)}
+              aria-label={`View details for ${row.name}`}
+              className="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <Eye className="w-4 h-4" />
+            </button>
+          </Tooltip>
+
+          {row.is_active ? (
+            <>
+              <Tooltip content="Edit Product">
+                <button
+                  type="button"
+                  onClick={() => onEdit?.(row)}
+                  aria-label={`Edit ${row.name}`}
+                  className="p-1.5 rounded-lg text-muted hover:text-primary hover:bg-indigo-50 transition-colors cursor-pointer"
+                >
+                  <Pencil className="w-4 h-4" />
+                </button>
+              </Tooltip>
+              <Tooltip content="Archive Product">
+                <button
+                  type="button"
+                  onClick={() => onArchive?.(row)}
+                  aria-label={`Archive ${row.name}`}
+                  className="p-1.5 rounded-lg text-muted hover:text-danger hover:bg-red-50 transition-colors cursor-pointer"
+                >
+                  <Archive className="w-4 h-4" />
+                </button>
+              </Tooltip>
+            </>
+          ) : (
+            <Tooltip content="Restore Product">
+              <button
+                type="button"
+                onClick={() => onRestore?.(row)}
+                aria-label={`Restore ${row.name}`}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-success bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-pointer"
+              >
+                <ArchiveRestore className="w-3.5 h-3.5" aria-hidden="true" />
+                Restore
+              </button>
+            </Tooltip>
+          )}
+        </div>
+      ),
     },
   ]
 

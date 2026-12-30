@@ -154,7 +154,10 @@ def archive_product_endpoint(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database connection is unavailable.",
         )
-    product = set_product_active_state(products_col, current_user.id, product_id, False)
+    try:
+        product = set_product_active_state(products_col, current_user.id, product_id, False)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
     if product is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Product not found."

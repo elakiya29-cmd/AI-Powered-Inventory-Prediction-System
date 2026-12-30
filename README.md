@@ -8,7 +8,8 @@ A final-year B.Sc Computer Science project.
 - **Stage 3:** SaaS landing page (`frontend/src/pages/LandingPage.jsx`, `frontend/src/components/landing/`) at `/`
 - **Stage 4:** Authentication (Argon2 + JWT in `HttpOnly` cookies, `/login`, `/register`, protected `/dashboard`)
 - **Stage 5:** Main dashboard (`frontend/src/layouts/DashboardLayout.jsx`, `frontend/src/pages/Dashboard.jsx`, `frontend/src/components/dashboard/`, `frontend/src/data/dashboardMockData.js`)
-- **Stage 6:** Product management (`products` collection with `(user_id, sku)` unique index, `/api/products/*` CRUD + archive/restore, `/products` page, collapsible sidebar with `localStorage` persistence, and real product counts on `/dashboard`)
+- **Stage 6:** Product management (`products` collection with `(user_id, sku)` unique index, `/api/products/*` CRUD + archive/restore, `/products` page, collapsible sidebar with `localStorage` persistence, visible Edit/Restore actions & status tabs)
+- **Stage 7:** Inventory management (`stock_movements` immutable ledger with Atlas multi-document transactions, idempotency keys, `/api/inventory/*` endpoints, `/inventory` page, and live inventory metrics on `/dashboard`)
 
 ## Technology Stack
 
