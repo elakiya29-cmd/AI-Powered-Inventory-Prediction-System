@@ -9,13 +9,19 @@ import {
   RecentActivity,
   RecentProducts,
   SalesDemandChart,
+  TopSellingProducts,
   WelcomeSection,
 } from '../components/dashboard'
 import * as productService from '../services/productService'
 import * as inventoryService from '../services/inventoryService'
+import * as salesService from '../services/salesService'
 
 export default function Dashboard() {
   const [summary, setSummary] = useState(null)
+  const [salesSummary, setSalesSummary] = useState(null)
+  const [salesChart, setSalesChart] = useState(null)
+  const [chartRange, setChartRange] = useState('30d')
+  const [topProducts, setTopProducts] = useState([])
   const [lowStockItems, setLowStockItems] = useState([])
   const [movements, setMovements] = useState([])
   const [recentProducts, setRecentProducts] = useState([])
@@ -25,14 +31,18 @@ export default function Dashboard() {
     let active = true
     async function loadDashboard() {
       try {
-        const [invSummary, lowStock, movRes, prodList] = await Promise.all([
+        const [invSummary, sSummary, top, lowStock, movRes, prodList] = await Promise.all([
           inventoryService.getInventorySummary(),
+          salesService.getSalesSummary(30),
+          salesService.getTopSellingProducts(5),
           inventoryService.getLowStockProducts(),
           inventoryService.getStockMovements({ page: 1, page_size: 5 }),
           productService.getProducts({ status: 'active', page: 1, page_size: 5 }),
         ])
         if (!active) return
         setSummary(invSummary)
+        setSalesSummary(sSummary)
+        setTopProducts(top || [])
         setLowStockItems(lowStock || [])
         setMovements(movRes?.items || [])
         setRecentProducts(prodList?.items || [])
@@ -48,25 +58,43 @@ export default function Dashboard() {
     }
   }, [])
 
+  useEffect(() => {
+    let active = true
+    salesService
+      .getSalesChart(chartRange)
+      .then((res) => {
+        if (active) setSalesChart(res)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [chartRange])
+
   return (
     <DashboardLayout>
       {({ user, onComingSoon }) => (
         <>
           <WelcomeSection user={user} />
 
-          <DashboardStats summary={summary} />
+          <DashboardStats summary={summary} salesSummary={salesSummary} />
 
           <QuickActions onComingSoon={onComingSoon} />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
-              <SalesDemandChart />
+              <SalesDemandChart
+                chart={salesChart}
+                range={chartRange}
+                onRangeChange={setChartRange}
+              />
             </div>
             <InventoryDistribution categories={summary?.category_distribution || []} />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <LowStockAlerts items={lowStockItems} />
+            <TopSellingProducts items={topProducts} />
             <RecentActivity movements={movements} />
           </div>
 

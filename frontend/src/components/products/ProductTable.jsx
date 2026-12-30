@@ -142,11 +142,11 @@ export default function ProductTable({
               <button
                 type="button"
                 onClick={() => onRestore?.(row)}
-                aria-label={`Restore ${row.name}`}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-success bg-emerald-50 hover:bg-emerald-100 transition-colors cursor-pointer"
+                aria-label={`Restore Product ${row.name}`}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-success bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
               >
-                <ArchiveRestore className="w-3.5 h-3.5" aria-hidden="true" />
-                Restore
+                <ArchiveRestore className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Restore Product</span>
               </button>
             </Tooltip>
           )}

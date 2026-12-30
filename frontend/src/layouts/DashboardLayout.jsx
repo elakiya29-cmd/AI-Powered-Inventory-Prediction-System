@@ -61,7 +61,9 @@ export default function DashboardLayout({ children }) {
     ? 'Products'
     : location.pathname.startsWith('/inventory')
       ? 'Inventory'
-      : 'Dashboard'
+      : location.pathname.startsWith('/sales')
+        ? 'Sales'
+        : 'Dashboard'
 
   return (
     <div className="min-h-screen flex bg-background text-ink">

@@ -9,7 +9,7 @@ import {
 import { StatCard } from '../ui'
 import { formatINR } from '../products'
 
-export default function DashboardStats({ summary }) {
+export default function DashboardStats({ summary, salesSummary }) {
   const unitText =
     summary?.unit_breakdown?.length > 0
       ? summary.unit_breakdown.map((u) => `${u.total_units} ${u.unit}`).join(' · ')
@@ -38,8 +38,8 @@ export default function DashboardStats({ summary }) {
         icon={Ban}
       />
       <StatCard
-        label="Total Sales (Stage 8 Preview)"
-        value="Unavailable"
+        label={`Total Sales (${salesSummary?.range_label || 'Last 30 days'})`}
+        value={formatINR(salesSummary?.total_revenue ?? 0)}
         icon={IndianRupee}
       />
       <StatCard

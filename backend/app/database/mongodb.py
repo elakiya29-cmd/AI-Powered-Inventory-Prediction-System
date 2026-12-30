@@ -40,6 +40,21 @@ def connect_to_mongo() -> Database | None:
         _database["stock_movements"].create_index(
             [("user_id", ASCENDING), ("idempotency_key", ASCENDING)], unique=True
         )
+        _database["sales"].create_index(
+            [("user_id", ASCENDING), ("invoice_number", ASCENDING)], unique=True
+        )
+        _database["sales"].create_index(
+            [("user_id", ASCENDING), ("idempotency_key", ASCENDING)], unique=True
+        )
+        _database["sales"].create_index(
+            [("user_id", ASCENDING), ("created_at", DESCENDING)]
+        )
+        _database["sales"].create_index(
+            [("user_id", ASCENDING), ("status", ASCENDING)]
+        )
+        _database["sales"].create_index(
+            [("user_id", ASCENDING), ("items.product_id", ASCENDING)]
+        )
         logger.info("Connected to MongoDB database: %s", settings.DATABASE_NAME)
         return _database
     except (ConnectionFailure, PyMongoError) as exc:
@@ -88,3 +103,10 @@ def get_stock_movements_collection() -> Collection | None:
     if _database is None:
         return None
     return _database["stock_movements"]
+
+
+def get_sales_collection() -> Collection | None:
+    """Return the sales collection if the database is connected."""
+    if _database is None:
+        return None
+    return _database["sales"]

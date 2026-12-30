@@ -1,7 +1,8 @@
+import { ArchiveRestore } from 'lucide-react'
 import { Badge, Button, Modal } from '../ui'
 import { formatINR } from './ProductTable'
 
-export default function ProductDetails({ product, onClose }) {
+export default function ProductDetails({ product, onClose, onRestore }) {
   if (!product) return null
 
   const rows = [
@@ -22,7 +23,23 @@ export default function ProductDetails({ product, onClose }) {
       onClose={onClose}
       title={product.name}
       description="Product catalogue details"
-      footer={<Button onClick={onClose}>Close</Button>}
+      footer={
+        <>
+          {!product.is_active && onRestore && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                onClose()
+                onRestore(product)
+              }}
+            >
+              <ArchiveRestore className="w-4 h-4" aria-hidden="true" />
+              Restore Product
+            </Button>
+          )}
+          <Button onClick={onClose}>Close</Button>
+        </>
+      }
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between">

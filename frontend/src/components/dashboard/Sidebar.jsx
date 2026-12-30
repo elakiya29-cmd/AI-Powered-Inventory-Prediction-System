@@ -20,7 +20,7 @@ const NAV_GROUPS = [
       { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
       { id: 'products', label: 'Products', icon: Package, path: '/products' },
       { id: 'inventory', label: 'Inventory', icon: Boxes, path: '/inventory' },
-      { id: 'sales', label: 'Sales', icon: ShoppingCart, stage: 'Stage 8 (Sales Management)' },
+      { id: 'sales', label: 'Sales', icon: ShoppingCart, path: '/sales' },
     ],
   },
   {

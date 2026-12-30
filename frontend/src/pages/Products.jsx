@@ -162,6 +162,7 @@ export default function Products() {
       <ProductDetails
         product={viewingProduct}
         onClose={() => setViewingProduct(null)}
+        onRestore={(prod) => setRestoringProduct(prod)}
       />
 
       <ArchiveProductModal

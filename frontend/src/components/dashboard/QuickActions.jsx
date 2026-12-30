@@ -29,6 +29,8 @@ export default function QuickActions({ onComingSoon }) {
                   navigate('/products?action=add')
                 } else if (action.id === 'update-stock') {
                   navigate('/inventory?action=stock-in')
+                } else if (action.id === 'record-sale') {
+                  navigate('/sales?action=new')
                 } else {
                   onComingSoon?.(action.label, action.stage)
                 }
