@@ -36,6 +36,12 @@
     0 8px 10px -6px rgb(15 23 42 / 0.04);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

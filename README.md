@@ -1,6 +1,11 @@
 # StockPilot AI – AI-Based Smart Inventory Prediction System
 
-Stage 1 project foundation for **StockPilot AI**, a final-year B.Sc Computer Science project.
+A final-year B.Sc Computer Science project.
+
+**Completed Stages:**
+- **Stage 1:** Project planning and setup (React + Vite, FastAPI, MongoDB Atlas, Google Gemini SDK)
+- **Stage 2:** UI design system (`frontend/src/components/ui/`, `frontend/src/layouts/`, `DESIGN_SYSTEM.md`)
+- **Stage 3:** SaaS landing page (`frontend/src/pages/LandingPage.jsx`, `frontend/src/components/landing/`) at `/`
 
 ## Technology Stack
 
