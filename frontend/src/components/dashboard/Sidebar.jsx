@@ -33,7 +33,7 @@ const NAV_GROUPS = [
   {
     title: 'ACCOUNT',
     items: [
-      { id: 'profile', label: 'Profile', icon: User, stage: 'Stage 11 (Settings & Profile)' },
+      { id: 'profile', label: 'Profile', icon: User, path: '/profile' },
     ],
   },
 ]

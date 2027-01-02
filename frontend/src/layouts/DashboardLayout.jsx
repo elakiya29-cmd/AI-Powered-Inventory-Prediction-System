@@ -67,7 +67,9 @@ export default function DashboardLayout({ children }) {
           ? 'AI Predictions'
           : location.pathname.startsWith('/reports')
             ? 'Reports & Analytics'
-            : 'Dashboard'
+            : location.pathname.startsWith('/profile')
+              ? 'Profile'
+              : 'Dashboard'
 
   return (
     <div className="min-h-screen flex bg-background text-ink">
