@@ -14,6 +14,7 @@ A final-year B.Sc Computer Science project.
 - **Stage 9:** Gemini AI integration (Google Gen AI SDK `google-genai` structured JSON demand estimation, `predictions` collection, data sufficiency rules, deterministic reorder & stockout risk calculations, `/api/predictions/*`, `/predictions` page, and live AI insights on `/dashboard`)
 - **Stage 10:** Reports and analytics (`/api/reports/*` overview, sales, profit with proportional `Decimal` discount allocation, product performance, categories, inventory valuation, stock movements, stock alerts, AI predictions, Excel-safe CSV + ReportLab PDF export, print support, and `/reports` page)
 - **Stage 11:** Testing and debugging (`pytest` + `TestClient` API integration suite, `TESTING_PLAN.md`, `TEST_RESULTS.md`, `BUG_REPORT.md`, `DEPLOYMENT_READINESS.md`)
+- **Stage 12:** Final deployment (`render.yaml`, `frontend/vercel.json`, `DEPLOYMENT_GUIDE.md`, `PRODUCTION_CHECKLIST.md`, `PROJECT_COMPLETION_REPORT.md`)
 
 ## Technology Stack
 

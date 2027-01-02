@@ -67,7 +67,7 @@ def login(payload: UserLogin, request: Request, response: Response):
         key=settings.COOKIE_NAME,
         value=token,
         httponly=True,
-        samesite="lax",
+        samesite=settings.COOKIE_SAMESITE,
         secure=settings.COOKIE_SECURE,
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         path="/",
@@ -107,7 +107,7 @@ def logout(request: Request, response: Response):
     response.delete_cookie(
         key=settings.COOKIE_NAME,
         httponly=True,
-        samesite="lax",
+        samesite=settings.COOKIE_SAMESITE,
         secure=settings.COOKIE_SECURE,
         path="/",
     )
