@@ -12,7 +12,7 @@ router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 def _validate_origin(request: Request) -> None:
     """Validate Origin header on state-changing requests when present."""
     origin = request.headers.get("origin")
-    if origin and origin not in settings.CORS_ORIGINS:
+    if origin and origin.rstrip("/") not in settings.CORS_ORIGINS:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Origin not allowed.",
