@@ -10,6 +10,7 @@ import Products from './pages/Products'
 import Inventory from './pages/Inventory'
 import Sales from './pages/Sales'
 import Predictions from './pages/Predictions'
+import Reports from './pages/Reports'
 import DesignSystem from './pages/DesignSystem'
 
 export default function App() {
@@ -71,6 +72,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Predictions />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/reports"
+            element={
+              <ProtectedRoute>
+                <Reports />
               </ProtectedRoute>
             }
           />

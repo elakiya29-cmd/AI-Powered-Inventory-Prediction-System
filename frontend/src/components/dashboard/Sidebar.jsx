@@ -27,7 +27,7 @@ const NAV_GROUPS = [
     title: 'INTELLIGENCE',
     items: [
       { id: 'ai-predictions', label: 'AI Predictions', icon: Sparkles, path: '/predictions' },
-      { id: 'reports', label: 'Reports and Analytics', icon: BarChart3, stage: 'Stage 10 (Reports & Analytics)' },
+      { id: 'reports', label: 'Reports and Analytics', icon: BarChart3, path: '/reports' },
     ],
   },
   {

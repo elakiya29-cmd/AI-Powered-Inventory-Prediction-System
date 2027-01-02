@@ -33,6 +33,8 @@ export default function QuickActions({ onComingSoon }) {
                   navigate('/sales?action=new')
                 } else if (action.id === 'generate-forecast') {
                   navigate('/predictions')
+                } else if (action.id === 'view-reports') {
+                  navigate('/reports')
                 } else {
                   onComingSoon?.(action.label, action.stage)
                 }

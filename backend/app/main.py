@@ -9,6 +9,7 @@ from app.routes.products import router as products_router
 from app.routes.inventory import router as inventory_router
 from app.routes.sales import router as sales_router
 from app.routes.predictions import router as predictions_router
+from app.routes.reports import router as reports_router
 
 
 @asynccontextmanager
@@ -40,6 +41,7 @@ app.include_router(products_router)
 app.include_router(inventory_router)
 app.include_router(sales_router)
 app.include_router(predictions_router)
+app.include_router(reports_router)
 
 
 @app.get("/", tags=["Root"])
