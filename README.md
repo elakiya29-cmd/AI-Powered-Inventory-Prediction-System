@@ -11,6 +11,7 @@ A final-year B.Sc Computer Science project.
 - **Stage 6:** Product management (`products` collection with `(user_id, sku)` unique index, `/api/products/*` CRUD + archive/restore, `/products` page, collapsible sidebar with `localStorage` persistence, visible Edit/Restore actions & status tabs)
 - **Stage 7:** Inventory management (`stock_movements` immutable ledger with Atlas multi-document transactions, idempotency keys, `/api/inventory/*` endpoints, `/inventory` page, and live inventory metrics on `/dashboard`)
 - **Stage 8:** Sales management (permanent `Restore Product` button + modal fix, `sales` collection with embedded line items & Atlas transactions, automatic stock deduction, printable invoices, gross profit & revenue analytics, `/api/sales/*`, `/sales` page, and live sales data on `/dashboard`)
+- **Stage 9:** Gemini AI integration (Google Gen AI SDK `google-genai` structured JSON demand estimation, `predictions` collection, data sufficiency rules, deterministic reorder & stockout risk calculations, `/api/predictions/*`, `/predictions` page, and live AI insights on `/dashboard`)
 
 ## Technology Stack
 

@@ -21,7 +21,7 @@ def connect_to_mongo() -> Database | None:
         return None
 
     try:
-        _client = MongoClient(settings.MONGODB_URI, serverSelectionTimeoutMS=5000)
+        _client = MongoClient(settings.MONGODB_URI, serverSelectionTimeoutMS=30000)
         _client.admin.command("ping")
         _database = _client[settings.DATABASE_NAME]
         _database["users"].create_index([("email", ASCENDING)], unique=True)
@@ -54,6 +54,18 @@ def connect_to_mongo() -> Database | None:
         )
         _database["sales"].create_index(
             [("user_id", ASCENDING), ("items.product_id", ASCENDING)]
+        )
+        _database["predictions"].create_index(
+            [("user_id", ASCENDING), ("product_id", ASCENDING), ("created_at", DESCENDING)]
+        )
+        _database["predictions"].create_index(
+            [("user_id", ASCENDING), ("created_at", DESCENDING)]
+        )
+        _database["predictions"].create_index(
+            [("user_id", ASCENDING), ("stockout_risk", ASCENDING)]
+        )
+        _database["predictions"].create_index(
+            [("user_id", ASCENDING), ("idempotency_key", ASCENDING)], unique=True
         )
         logger.info("Connected to MongoDB database: %s", settings.DATABASE_NAME)
         return _database
@@ -110,3 +122,10 @@ def get_sales_collection() -> Collection | None:
     if _database is None:
         return None
     return _database["sales"]
+
+
+def get_predictions_collection() -> Collection | None:
+    """Return the predictions collection if the database is connected."""
+    if _database is None:
+        return None
+    return _database["predictions"]

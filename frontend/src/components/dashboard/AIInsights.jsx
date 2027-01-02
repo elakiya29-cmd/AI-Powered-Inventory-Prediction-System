@@ -1,49 +1,79 @@
-import { Sparkles, TrendingUp, RefreshCw } from 'lucide-react'
-import { Alert, Badge, Card } from '../ui'
+import { Link } from 'react-router-dom'
+import { Sparkles } from 'lucide-react'
+import { Badge, Button, Card, EmptyState } from '../ui'
+import { StockoutRiskBadge } from '../predictions'
 
-export default function AIInsights() {
+export default function AIInsights({ predictionSummary }) {
+  const latest = predictionSummary?.latest_prediction
+
   return (
     <Card
       title="AI-Powered Inventory Insights"
-      subtitle="Google Gemini-powered forecasting preview"
-      action={<Badge variant="primary">Stage 9 Preview</Badge>}
+      subtitle="Saved Google Gemini demand estimates"
+      action={
+        <Link to="/predictions">
+          <Button variant="outline" size="sm">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            Generate Prediction
+          </Button>
+        </Link>
+      }
     >
-      <div className="space-y-4">
-        <p className="text-sm text-muted leading-relaxed">
-          Google Gemini will analyze your structured product catalog and historical sales
-          records to estimate upcoming demand and suggest timely reorders.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-border space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink">
-              <TrendingUp className="w-4 h-4 text-primary" aria-hidden="true" />
-              Demand Prediction Preview
+      {!latest ? (
+        <EmptyState
+          title="No AI predictions generated yet."
+          description="Select a product in AI Predictions to generate a demand forecast using Google Gemini."
+        />
+      ) : (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-slate-50 border border-border">
+              <p className="text-muted">Forecasted Products</p>
+              <p className="text-sm font-bold text-ink tabular-nums mt-0.5">
+                {predictionSummary.products_with_forecasts}
+              </p>
             </div>
-            <p className="text-xs text-muted">
-              Illustrative weekly demand estimates will appear here once connected.
-            </p>
+            <div className="p-3 rounded-lg bg-slate-50 border border-border">
+              <p className="text-muted">Shortage Alerts</p>
+              <p className="text-sm font-bold text-ink tabular-nums mt-0.5">
+                {predictionSummary.products_with_shortage}
+              </p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 border border-border">
+              <p className="text-muted">Needs Reorder</p>
+              <p className="text-sm font-bold text-ink tabular-nums mt-0.5">
+                {predictionSummary.products_needing_reorder}
+              </p>
+            </div>
+            <div className="p-3 rounded-lg bg-slate-50 border border-border">
+              <p className="text-muted">Latest Forecast</p>
+              <p className="text-sm font-bold text-ink mt-0.5">
+                {new Date(latest.created_at).toLocaleDateString('en-IN')}
+              </p>
+            </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-border space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink">
-              <RefreshCw className="w-4 h-4 text-primary" aria-hidden="true" />
-              Reorder Recommendation Preview
+          <div className="p-4 rounded-xl bg-slate-50 border border-border flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-semibold text-ink">{latest.product_name}</p>
+                {latest.is_stale && <Badge variant="warning">Stale</Badge>}
+              </div>
+              <p className="text-xs text-muted">
+                Estimated Demand ({latest.forecast_days}d):{' '}
+                <span className="font-semibold text-ink tabular-nums">
+                  {latest.total_predicted_demand} {latest.unit}
+                </span>{' '}
+                · Suggested Reorder:{' '}
+                <span className="font-semibold text-primary tabular-nums">
+                  {latest.suggested_reorder_quantity} {latest.unit}
+                </span>
+              </p>
             </div>
-            <p className="text-xs text-muted">
-              Suggested restock quantities will be generated from stock thresholds.
-            </p>
+            <StockoutRiskBadge risk={latest.stockout_risk} />
           </div>
         </div>
-
-        <Alert variant="info" title="AI Forecasting Availability">
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            AI forecasting will be available after Stage 9 Gemini AI integration. Forecasts are
-            estimates only.
-          </span>
-        </Alert>
-      </div>
+      )}
     </Card>
   )
 }

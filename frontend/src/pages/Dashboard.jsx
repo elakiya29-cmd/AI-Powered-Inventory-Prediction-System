@@ -15,6 +15,7 @@ import {
 import * as productService from '../services/productService'
 import * as inventoryService from '../services/inventoryService'
 import * as salesService from '../services/salesService'
+import * as predictionService from '../services/predictionService'
 
 export default function Dashboard() {
   const [summary, setSummary] = useState(null)
@@ -25,19 +26,21 @@ export default function Dashboard() {
   const [lowStockItems, setLowStockItems] = useState([])
   const [movements, setMovements] = useState([])
   const [recentProducts, setRecentProducts] = useState([])
+  const [predictionSummary, setPredictionSummary] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let active = true
     async function loadDashboard() {
       try {
-        const [invSummary, sSummary, top, lowStock, movRes, prodList] = await Promise.all([
+        const [invSummary, sSummary, top, lowStock, movRes, prodList, predSum] = await Promise.all([
           inventoryService.getInventorySummary(),
           salesService.getSalesSummary(30),
           salesService.getTopSellingProducts(5),
           inventoryService.getLowStockProducts(),
           inventoryService.getStockMovements({ page: 1, page_size: 5 }),
           productService.getProducts({ status: 'active', page: 1, page_size: 5 }),
+          predictionService.getPredictionSummary(),
         ])
         if (!active) return
         setSummary(invSummary)
@@ -46,6 +49,7 @@ export default function Dashboard() {
         setLowStockItems(lowStock || [])
         setMovements(movRes?.items || [])
         setRecentProducts(prodList?.items || [])
+        setPredictionSummary(predSum)
       } catch {
         // Keep safe defaults
       } finally {
@@ -98,7 +102,7 @@ export default function Dashboard() {
             <RecentActivity movements={movements} />
           </div>
 
-          <AIInsights />
+          <AIInsights predictionSummary={predictionSummary} />
 
           <RecentProducts products={recentProducts} loading={loading} />
         </>
