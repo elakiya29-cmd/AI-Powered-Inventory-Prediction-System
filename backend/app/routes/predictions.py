@@ -56,9 +56,14 @@ def _require_collections():
 @router.get("/data-summary/{product_id}", response_model=ForecastDataSummaryResponse)
 def forecast_data_summary_endpoint(
     product_id: str,
-    historical_window_days: Literal[30, 60, 90] = Query(default=30),
+    historical_window_days: int = Query(default=30),
     current_user: UserResponse = Depends(get_authenticated_user),
 ):
+    if historical_window_days not in (30, 60, 90):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="historical_window_days must be 30, 60, or 90.",
+        )
     products_col, sales_col, movements_col, _ = _require_collections()
     try:
         return prepare_forecast_data(
