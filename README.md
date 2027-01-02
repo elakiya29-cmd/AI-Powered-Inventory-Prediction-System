@@ -13,6 +13,7 @@ A final-year B.Sc Computer Science project.
 - **Stage 8:** Sales management (permanent `Restore Product` button + modal fix, `sales` collection with embedded line items & Atlas transactions, automatic stock deduction, printable invoices, gross profit & revenue analytics, `/api/sales/*`, `/sales` page, and live sales data on `/dashboard`)
 - **Stage 9:** Gemini AI integration (Google Gen AI SDK `google-genai` structured JSON demand estimation, `predictions` collection, data sufficiency rules, deterministic reorder & stockout risk calculations, `/api/predictions/*`, `/predictions` page, and live AI insights on `/dashboard`)
 - **Stage 10:** Reports and analytics (`/api/reports/*` overview, sales, profit with proportional `Decimal` discount allocation, product performance, categories, inventory valuation, stock movements, stock alerts, AI predictions, Excel-safe CSV + ReportLab PDF export, print support, and `/reports` page)
+- **Stage 11:** Testing and debugging (`pytest` + `TestClient` API integration suite, `TESTING_PLAN.md`, `TEST_RESULTS.md`, `BUG_REPORT.md`, `DEPLOYMENT_READINESS.md`)
 
 ## Technology Stack
 
